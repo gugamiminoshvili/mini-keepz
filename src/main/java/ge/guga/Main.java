@@ -1,0 +1,25 @@
+package ge.guga;
+
+//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
+// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+public class Main {
+    static void main() {
+
+        // 1. მონეცემები
+        String merchant = "Demo Merchant";
+        int amountTetri = 10000;
+        String status = "SUCCESS";
+
+        // 2. გამოთვლები
+        int commissionTetri = amountTetri * 2 / 100;
+        int netTetri = amountTetri - commissionTetri;
+
+        // 3. დაბეჭდვა
+        IO.println("Merchant: " + merchant);
+        IO.println("Amount: " + amountTetri + " Tetri");
+        IO.println("Status: " + status);
+        IO.println("Commission: " + commissionTetri + " Tetri");
+        IO.println("Net to merchant: " + netTetri + " Tetri");
+
+    }
+}
