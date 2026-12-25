@@ -10,7 +10,7 @@ public class Main {
         int amountTetri = 10000;
         String status = "PENDING";
         int commission = 2;
-        int commissionTetri = 0;
+        int commissionTetri;
         int netTetri = 0;
         if (status.equals("SUCCESS")) {
             commissionTetri = amountTetri * commission / 100;
