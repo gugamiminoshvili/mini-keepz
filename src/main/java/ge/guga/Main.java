@@ -11,7 +11,7 @@ public class Main {
         String status = "PENDING";
         int commission = 2;
         int commissionTetri;
-        int netTetri = 0;
+        int netTetri;
         if (status.equals("SUCCESS")) {
             commissionTetri = amountTetri * commission / 100;
             netTetri = amountTetri - commissionTetri;
