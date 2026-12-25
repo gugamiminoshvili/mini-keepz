@@ -9,14 +9,14 @@ public class Main {
         String merchant = "Demo Merchant";
         String status = "SUCCESS";
         int amountTetri = 10000;
-        int commission = 2;
-        int c;
-        int n;
+        int commissionPercent = 2;
+        int commissionTetri;
+        int netTetri;
 
         // გამოთვლა
         if (status.equals("SUCCESS")) {
-            c = calculateCommission(amountTetri, commission);
-            n = calculateNet(amountTetri, c);
+            commissionTetri = calculateCommission(amountTetri, commissionPercent);
+            netTetri = calculateNet(amountTetri, commissionTetri);
 
         } else if (status.equals("PENDING")) {
             IO.println("Waiting for confirmation");
@@ -26,16 +26,16 @@ public class Main {
             return;
         }
 
-        printReceipt(merchant, amountTetri, status, c, n);
+        printReceipt(merchant, amountTetri, status, commissionTetri, netTetri);
 
     }
 
-    static int calculateCommission(int amountTetri, int commission) {
-        return amountTetri * commission / 100;
+    static int calculateCommission(int amountTetri, int commissionPercent) {
+        return amountTetri * commissionPercent / 100;
     }
 
-    static int calculateNet(int amountTetri, int calculateCommission) {
-        return amountTetri - calculateCommission;
+    static int calculateNet(int amountTetri, int commissionTetri) {
+        return amountTetri - commissionTetri;
     }
 
     static void printReceipt(String merchant, int amountTetri, String status, int commissionTetri, int netTetri ) {
