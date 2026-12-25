@@ -5,16 +5,19 @@ package ge.guga;
 public class Main {
     static void main() {
 
-        // 1. მონეცემები
+        // მონეცემები
         String merchant = "Demo Merchant";
+        String status = "SUCCESS";
         int amountTetri = 10000;
-        String status = "PENDING";
         int commission = 2;
-        int commissionTetri;
-        int netTetri;
+        int c;
+        int n;
+
+        // გამოთვლა
         if (status.equals("SUCCESS")) {
-            commissionTetri = amountTetri * commission / 100;
-            netTetri = amountTetri - commissionTetri;
+            c = calculateCommission(amountTetri, commission);
+            n = calculateNet(amountTetri, c);
+
         } else if (status.equals("PENDING")) {
             IO.println("Waiting for confirmation");
             return;
@@ -23,11 +26,23 @@ public class Main {
             return;
         }
 
+        printReceipt(merchant, amountTetri, status, c, n);
+
+    }
+
+    static int calculateCommission(int amountTetri, int commission) {
+        return amountTetri * commission / 100;
+    }
+
+    static int calculateNet(int amountTetri, int calculateCommission) {
+        return amountTetri - calculateCommission;
+    }
+
+    static void printReceipt(String merchant, int amountTetri, String status, int commissionTetri, int netTetri ) {
         IO.println("Merchant: " + merchant);
         IO.println("Amount: " + amountTetri + " Tetri");
         IO.println("Status: " + status);
         IO.println("Commission: " + commissionTetri + " Tetri");
         IO.println("Net to merchant: " + netTetri + " Tetri");
-
     }
 }
